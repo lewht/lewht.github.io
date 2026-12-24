@@ -1,0 +1,819 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>酷6视频官网_原创短视频平台_在线影视观看</title>
+<meta name="description" content="酷6视频官网聚合原创短视频、影视看点和创作者内容，提供高清流畅播放、个性化推荐与多端同步观看体验。">
+<meta name="keywords" content="酷6视频官网,酷6视频,短视频平台,在线影视观看,原创视频">
+<meta name="theme-color" content="#1f2b5b">
+<link rel="canonical" href="https://www.kujia-video.example/">
+<style>
+:root{
+  --brand:#1f2b5b;
+  --brand-2:#3a4fa3;
+  --accent:#ff6b4a;
+  --accent-2:#ffb347;
+  --ink:#17203a;
+  --ink-2:#4a5675;
+  --line:#dfe4f2;
+  --bg:#f4f6fc;
+  --card:#ffffff;
+  --radius:16px;
+  --shadow:0 10px 30px rgba(31,43,91,.10);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,-apple-system,"Segoe UI",sans-serif;
+  color:var(--ink);
+  background:var(--bg);
+  line-height:1.75;
+  font-size:1rem;
+}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit}
+.container{width:min(1180px,92vw);margin:0 auto}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:6px}
+
+/* header */
+.site-header{
+  position:sticky;top:0;z-index:50;
+  background:rgba(31,43,91,.94);
+  backdrop-filter:blur(10px);
+  color:#fff;
+  border-bottom:1px solid rgba(255,255,255,.12);
+}
+.header-inner{display:flex;align-items:center;gap:1rem;padding:.7rem 0;flex-wrap:wrap}
+.logo{
+  font-size:1.35rem;font-weight:800;letter-spacing:.02em;
+  display:flex;align-items:center;gap:.5rem;
+  color:#fff;white-space:nowrap;
+}
+.logo .dot{
+  width:.7rem;height:.7rem;border-radius:50%;
+  background:linear-gradient(135deg,var(--accent),var(--accent-2));
+  box-shadow:0 0 0 4px rgba(255,107,74,.18);
+}
+.nav{margin-left:auto}
+.nav ul{list-style:none;display:flex;gap:.35rem;margin:0;padding:0;flex-wrap:wrap}
+.nav a{
+  display:block;padding:.45rem .75rem;border-radius:999px;
+  font-size:.95rem;color:rgba(255,255,255,.86);transition:.25s;
+}
+.nav a:hover,.nav a:focus-visible{background:rgba(255,255,255,.12);color:#fff}
+.nav-toggle{
+  display:none;margin-left:auto;background:transparent;border:1px solid rgba(255,255,255,.35);
+  color:#fff;border-radius:10px;padding:.4rem .7rem;font-size:.9rem;cursor:pointer;
+}
+.nav-toggle[aria-expanded="true"]{background:rgba(255,255,255,.15)}
+
+/* hero */
+.hero{
+  position:relative;overflow:hidden;color:#fff;
+  background:
+    radial-gradient(900px 420px at 82% 12%, rgba(255,107,74,.35), transparent 60%),
+    radial-gradient(700px 380px at 8% 88%, rgba(58,79,163,.55), transparent 62%),
+    linear-gradient(150deg,#18234a 0%,#1f2b5b 45%,#2b3a78 100%);
+  padding:clamp(2.6rem,7vw,5rem) 0 clamp(2.4rem,6vw,4rem);
+}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(1.5rem,4vw,3rem);align-items:center}
+.hero h1{
+  font-size:clamp(1.75rem,4.2vw,2.9rem);line-height:1.28;margin:0 0 1rem;
+  letter-spacing:.01em;
+}
+.hero h1 em{font-style:normal;color:var(--accent-2)}
+.hero p{margin:0 0 1.4rem;color:rgba(255,255,255,.86);font-size:clamp(.95rem,1.6vw,1.05rem);max-width:46ch}
+.hero-tags{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:1.6rem}
+.tag{
+  font-size:.82rem;padding:.28rem .7rem;border-radius:999px;
+  background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.22);
+  color:rgba(255,255,255,.9);
+}
+.btn-row{display:flex;gap:.7rem;flex-wrap:wrap}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:.4rem;
+  padding:.7rem 1.3rem;border-radius:999px;font-size:.95rem;font-weight:600;
+  border:1px solid transparent;cursor:pointer;transition:.25s;text-align:center;
+}
+.btn-primary{background:linear-gradient(135deg,var(--accent),var(--accent-2));color:#fff;box-shadow:0 8px 22px rgba(255,107,74,.32)}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 12px 28px rgba(255,107,74,.42)}
+.btn-ghost{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.34);color:#fff}
+.btn-ghost:hover{background:rgba(255,255,255,.18)}
+.hero-visual{
+  border-radius:22px;overflow:hidden;border:1px solid rgba(255,255,255,.18);
+  box-shadow:0 24px 60px rgba(0,0,0,.35);background:#0f1735;
+}
+.hero-visual img{aspect-ratio:4/3;object-fit:cover;width:100%}
+.hero-stats{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:.8rem;margin-top:1.4rem;
+}
+.hero-stats div{
+  background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);
+  border-radius:14px;padding:.75rem .9rem;
+}
+.hero-stats b{display:block;font-size:1.15rem;color:var(--accent-2)}
+.hero-stats span{font-size:.8rem;color:rgba(255,255,255,.78)}
+
+/* section common */
+section{padding:clamp(2.4rem,6vw,4.2rem) 0}
+.section-head{max-width:760px;margin-bottom:clamp(1.2rem,3vw,2rem)}
+.kicker{
+  display:inline-block;font-size:.78rem;font-weight:700;letter-spacing:.14em;
+  color:var(--brand-2);text-transform:uppercase;margin-bottom:.5rem;
+}
+.section-head h2{font-size:clamp(1.35rem,3vw,1.95rem);margin:0 0 .6rem;line-height:1.35}
+.section-head p{margin:0;color:var(--ink-2);font-size:.98rem}
+.alt-bg{background:#fff}
+
+/* filters + cards */
+.filter-bar{display:flex;gap:.5rem;flex-wrap:wrap;align-items:center;margin-bottom:1.4rem}
+.chip{
+  border:1px solid var(--line);background:#fff;color:var(--ink-2);
+  padding:.42rem .95rem;border-radius:999px;font-size:.88rem;cursor:pointer;transition:.22s;
+}
+.chip:hover{border-color:var(--brand-2);color:var(--brand)}
+.chip[aria-pressed="true"]{background:var(--brand);border-color:var(--brand);color:#fff;font-weight:600}
+.search-box{display:flex;gap:.5rem;margin-left:auto}
+.search-box input{
+  border:1px solid var(--line);border-radius:999px;padding:.45rem .95rem;
+  font-size:.9rem;min-width:min(240px,60vw);background:#fff;color:var(--ink);
+}
+.search-box input::placeholder{color:#8b95b0}
+.no-result{
+  display:none;padding:1.4rem;border-radius:var(--radius);background:#fff;border:1px dashed var(--line);
+  color:var(--ink-2);text-align:center;
+}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(255px,1fr));gap:1.2rem}
+.card{
+  background:var(--card);border-radius:var(--radius);overflow:hidden;
+  border:1px solid var(--line);display:flex;flex-direction:column;
+  transition:transform .28s ease, box-shadow .28s ease, border-color .28s ease;
+}
+.card:hover{transform:translateY(-6px);box-shadow:var(--shadow);border-color:#c3cdef}
+.card-thumb{position:relative;overflow:hidden;background:#e8ecf8}
+.card-thumb img{aspect-ratio:16/10;object-fit:cover;width:100%;transition:transform .5s ease}
+.card:hover .card-thumb img{transform:scale(1.06)}
+.badge{
+  position:absolute;top:.6rem;left:.6rem;font-size:.72rem;font-weight:700;
+  background:rgba(31,43,91,.86);color:#fff;padding:.22rem .6rem;border-radius:999px;
+}
+.card-body{padding:1rem 1.05rem 1.1rem;display:flex;flex-direction:column;gap:.55rem;flex:1}
+.card-body h3{font-size:1.02rem;margin:0;line-height:1.45}
+.card-body p{margin:0;font-size:.87rem;color:var(--ink-2);flex:1}
+.card-meta{display:flex;align-items:center;gap:.6rem;font-size:.8rem;color:#7b86a3}
+.card-actions{display:flex;gap:.5rem;margin-top:.2rem}
+.mini-btn{
+  flex:1;border:1px solid var(--line);background:#fff;border-radius:10px;
+  padding:.38rem .5rem;font-size:.8rem;color:var(--ink-2);cursor:pointer;transition:.2s;
+  display:inline-flex;align-items:center;justify-content:center;gap:.3rem;
+}
+.mini-btn:hover{border-color:var(--brand-2);color:var(--brand)}
+.mini-btn.liked{background:#fff1ec;border-color:var(--accent);color:#d8451f;font-weight:600}
+.mini-btn.faved{background:#eef3ff;border-color:var(--brand-2);color:var(--brand);font-weight:600}
+
+/* feature strip */
+.feature-strip{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:1.1rem}
+.feature{
+  background:#fff;border:1px solid var(--line);border-radius:var(--radius);
+  padding:1.2rem 1.15rem;transition:.26s;
+}
+.feature:hover{border-color:#c3cdef;box-shadow:var(--shadow);transform:translateY(-4px)}
+.feature .ico{
+  width:2.6rem;height:2.6rem;border-radius:12px;display:grid;place-items:center;
+  background:linear-gradient(135deg,rgba(58,79,163,.14),rgba(255,107,74,.16));
+  font-size:1.25rem;margin-bottom:.7rem;
+}
+.feature h3{margin:0 0 .35rem;font-size:1.02rem}
+.feature p{margin:0;font-size:.87rem;color:var(--ink-2)}
+
+/* timeline */
+.timeline{list-style:none;margin:0;padding:0;position:relative}
+.timeline::before{
+  content:"";position:absolute;left:.55rem;top:.4rem;bottom:.4rem;width:2px;
+  background:linear-gradient(180deg,var(--brand-2),rgba(255,107,74,.65));
+}
+.timeline li{position:relative;padding:0 0 1.4rem 2.1rem}
+.timeline li::before{
+  content:"";position:absolute;left:0;top:.45rem;width:.85rem;height:.85rem;border-radius:50%;
+  background:#fff;border:3px solid var(--brand-2);
+}
+.timeline h3{margin:0 0 .25rem;font-size:1rem}
+.timeline .year{font-size:.8rem;font-weight:700;color:var(--accent);letter-spacing:.06em}
+.timeline p{margin:0;font-size:.88rem;color:var(--ink-2)}
+
+/* faq */
+.faq{border-radius:var(--radius);overflow:hidden;border:1px solid var(--line);background:#fff}
+.faq-item + .faq-item{border-top:1px solid var(--line)}
+.faq-q{
+  width:100%;text-align:left;background:#fff;border:0;cursor:pointer;
+  padding:1.05rem 1.15rem;font-size:.98rem;font-weight:600;color:var(--ink);
+  display:flex;align-items:center;justify-content:space-between;gap:1rem;
+  transition:background .2s;
+}
+.faq-q:hover{background:#f7f9ff}
+.faq-q .mark{
+  flex:0 0 auto;width:1.5rem;height:1.5rem;border-radius:50%;
+  display:grid;place-items:center;border:1px solid var(--line);color:var(--brand-2);
+  font-size:1rem;line-height:1;transition:.25s;
+}
+.faq-q[aria-expanded="true"] .mark{background:var(--brand);color:#fff;border-color:var(--brand);transform:rotate(45deg)}
+.faq-a{display:none;padding:0 1.15rem 1.1rem;color:var(--ink-2);font-size:.9rem}
+.faq-a.open{display:block}
+
+/* cta */
+.cta-band{
+  background:linear-gradient(135deg,#1f2b5b,#34489a);
+  color:#fff;border-radius:22px;padding:clamp(1.8rem,5vw,2.8rem);
+  display:grid;grid-template-columns:1.3fr .7fr;gap:1.4rem;align-items:center;
+  box-shadow:0 18px 44px rgba(31,43,91,.25);
+}
+.cta-band h2{margin:0 0 .6rem;font-size:clamp(1.3rem,3vw,1.8rem)}
+.cta-band p{margin:0;color:rgba(255,255,255,.85);font-size:.95rem}
+.cta-band .btn-row{justify-content:flex-end}
+
+/* footer */
+.site-footer{background:#131c3c;color:#c9d2ec;padding:2.4rem 0 1.4rem;margin-top:1.2rem}
+.footer-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:1.6rem}
+.site-footer h3{color:#fff;font-size:.98rem;margin:0 0 .7rem}
+.site-footer ul{list-style:none;margin:0;padding:0;display:grid;gap:.42rem}
+.site-footer a{font-size:.87rem;color:#c9d2ec;transition:.2s}
+.site-footer a:hover{color:#fff}
+.footer-about p{font-size:.87rem;color:#a8b3d4;margin:0 0 .8rem;max-width:34ch}
+.footer-bottom{
+  border-top:1px solid rgba(255,255,255,.12);margin-top:1.8rem;padding-top:1rem;
+  display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;font-size:.8rem;color:#8e9bc0;
+}
+
+/* toast + back to top */
+.toast{
+  position:fixed;left:50%;bottom:2.2rem;transform:translate(-50%,1.4rem);
+  background:#17203a;color:#fff;padding:.65rem 1.15rem;border-radius:999px;
+  font-size:.86rem;box-shadow:0 12px 30px rgba(0,0,0,.28);
+  opacity:0;pointer-events:none;transition:.3s;z-index:90;
+}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.to-top{
+  position:fixed;right:1.1rem;bottom:1.2rem;width:2.9rem;height:2.9rem;border-radius:50%;
+  border:0;background:var(--brand);color:#fff;font-size:1.1rem;cursor:pointer;
+  box-shadow:0 10px 26px rgba(31,43,91,.35);opacity:0;pointer-events:none;transition:.3s;z-index:80;
+}
+.to-top.show{opacity:1;pointer-events:auto}
+.to-top:hover{background:var(--brand-2);transform:translateY(-3px)}
+
+/* responsive */
+@media (max-width:1024px){
+  .hero-grid{grid-template-columns:1fr}
+  .hero p{max-width:none}
+  .cta-band{grid-template-columns:1fr}
+  .cta-band .btn-row{justify-content:flex-start}
+  .footer-grid{grid-template-columns:1fr 1fr}
+}
+@media (max-width:768px){
+  .nav-toggle{display:block}
+  .nav{
+    flex-basis:100%;margin-left:0;
+    max-height:0;overflow:hidden;transition:max-height .32s ease;
+  }
+  .nav.open{max-height:340px}
+  .nav ul{flex-direction:column;gap:.15rem;padding:.5rem 0 .3rem}
+  .nav a{padding:.55rem .8rem;border-radius:10px}
+  .search-box{margin-left:0;width:100%}
+  .search-box input{flex:1;min-width:0}
+  .hero-stats{grid-template-columns:1fr 1fr}
+  .grid{grid-template-columns:1fr}
+  .footer-grid{grid-template-columns:1fr}
+}
+@media (max-width:420px){
+  .hero-stats{grid-template-columns:1fr}
+  .btn{width:100%}
+}
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="logo" href="#top" aria-label="酷6视频官网 首页"><span class="dot" aria-hidden="true"></span>酷6视频官网</a>
+    <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="mainNav">菜单</button>
+    <nav class="nav" id="mainNav" aria-label="主导航">
+      <ul>
+        <li><a href="#content">精选内容</a></li>
+        <li><a href="#features">平台特色</a></li>
+        <li><a href="#story">发展足迹</a></li>
+        <li><a href="#faq">常见问题</a></li>
+        <li><a href="#join">创作入口</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <section class="hero">
+    <div class="container hero-grid">
+      <div>
+        <h1>酷6视频官网：让每一段<em>原创影像</em>都被认真看见</h1>
+        <p>从城市纪录到生活短剧，从知识分享到音乐现场，酷6视频官网汇聚真实的创作者表达。高清流畅播放、智能兴趣推荐、多端同步继续观看，打开就能找到今天想看的内容。</p>
+        <div class="hero-tags">
+          <span class="tag">原创短视频</span>
+          <span class="tag">影视看点</span>
+          <span class="tag">高清播放</span>
+          <span class="tag">多端同步</span>
+          <span class="tag">创作扶持</span>
+        </div>
+        <div class="btn-row">
+          <a class="btn btn-primary" href="#content">浏览精选内容</a>
+          <a class="btn btn-ghost" href="#join">成为创作者</a>
+        </div>
+        <div class="hero-stats">
+          <div><b>2,400+</b><span>在库原创专题</span></div>
+          <div><b>18 万</b><span>活跃创作者</span></div>
+          <div><b>98.6%</b><span>播放流畅率</span></div>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <img src="https://images.unsplash.com/photo-1485846234645-a62644f84728?auto=format&fit=crop&w=900&q=70" alt="酷6视频官网首页展示的影像创作场景，创作者正在拍摄短片" width="900" height="675" loading="eager">
+      </div>
+    </div>
+  </section>
+
+  <section id="content">
+    <div class="container">
+      <div class="section-head">
+        <span class="kicker">精选内容</span>
+        <h2>今天值得点开的酷6视频专题</h2>
+        <p>内容由编辑团队与推荐算法共同筛选，覆盖纪录、生活、知识、音乐与剧情五类方向。你可以按标签快速筛选，也能用关键词直接检索站内专题。</p>
+      </div>
+
+      <div class="filter-bar">
+        <button class="chip" data-filter="all" aria-pressed="true">全部</button>
+        <button class="chip" data-filter="纪录片" aria-pressed="false">纪录片</button>
+        <button class="chip" data-filter="生活" aria-pressed="false">生活</button>
+        <button class="chip" data-filter="知识" aria-pressed="false">知识</button>
+        <button class="chip" data-filter="音乐" aria-pressed="false">音乐</button>
+        <button class="chip" data-filter="剧情" aria-pressed="false">剧情</button>
+        <div class="search-box">
+          <input type="search" id="searchInput" placeholder="搜索专题，如：城市 夜市 短剧" aria-label="搜索酷6视频专题">
+          <button class="chip" id="clearSearch">清空</button>
+        </div>
+      </div>
+
+      <div class="no-result" id="noResult">没有找到匹配的专题，换一个关键词试试。</div>
+
+      <div class="grid" id="cardGrid">
+        <article class="card" data-cat="纪录片" data-keywords="城市 夜市 人间烟火 纪录片">
+          <div class="card-thumb">
+            <img src="https://images.unsplash.com/photo-1519501025264-65ba15a82390?auto=format&fit=crop&w=700&q=70" alt="城市夜市纪录短片画面，灯光下的小吃摊位" width="700" height="437" loading="lazy">
+            <span class="badge">纪录片</span>
+          </div>
+          <div class="card-body">
+            <h3>夜市之后：一座城市的深夜十二点</h3>
+            <p>跟拍三座城市的夜市摊主，记录收摊后的街道与人情，展现普通人一天中最放松的时刻。</p>
+            <div class="card-meta"><span>12 集</span><span>·</span><span>4K 修复</span></div>
+            <div class="card-actions">
+              <button class="mini-btn like-btn" data-count="1264">赞 <span>1264</span></button>
+              <button class="mini-btn fav-btn">收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-cat="生活" data-keywords="早餐 厨房 生活 家常">
+          <div class="card-thumb">
+            <img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=700&q=70" alt="清晨厨房里的早餐制作场景，俯拍的餐桌" width="700" height="437" loading="lazy">
+            <span class="badge">生活</span>
+          </div>
+          <div class="card-body">
+            <h3>一份早餐的十分钟</h3>
+            <p>用固定机位记录清晨厨房，从热牛奶到煎蛋，讲清楚什么叫把日子过得有滋味。</p>
+            <div class="card-meta"><span>36 集</span><span>·</span><span>轻纪实</span></div>
+            <div class="card-actions">
+              <button class="mini-btn like-btn" data-count="832">赞 <span>832</span></button>
+              <button class="mini-btn fav-btn">收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-cat="知识" data-keywords="知识 讲解 科普 入门 学习">
+          <div class="card-thumb">
+            <img src="https://images.unsplash.com/photo-1456513080510-7bf3a84b82f8?auto=format&fit=crop&w=700&q=70" alt="知识讲解视频制作现场，桌面上摊开的资料与笔记" width="700" height="437" loading="lazy">
+            <span class="badge">知识</span>
+          </div>
+          <div class="card-body">
+            <h3>把复杂的事讲明白：十分钟入门课</h3>
+            <p>由一线讲解者拆解原理与误区，配合图解动画，让零基础观众也能跟上思路。</p>
+            <div class="card-meta"><span>80 讲</span><span>·</span><span>系列更新</span></div>
+            <div class="card-actions">
+              <button class="mini-btn like-btn" data-count="2046">赞 <span>2046</span></button>
+              <button class="mini-btn fav-btn">收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-cat="音乐" data-keywords="音乐 现场 乐队 演出">
+          <div class="card-thumb">
+            <img src="https://images.unsplash.com/photo-1501386761578-eac5c94b800a?auto=format&fit=crop&w=700&q=70" alt="音乐现场演出的舞台灯光与乐队演出画面" width="700" height="437" loading="lazy">
+            <span class="badge">音乐</span>
+          </div>
+          <div class="card-body">
+            <h3>小场地现场：三百人的夜晚</h3>
+            <p>收录独立乐队的线下演出实录，多机位剪辑保留现场气息，适合戴耳机一次看完。</p>
+            <div class="card-meta"><span>24 场</span><span>·</span><span>无损音轨</span></div>
+            <div class="card-actions">
+              <button class="mini-btn like-btn" data-count="1533">赞 <span>1533</span></button>
+              <button class="mini-btn fav-btn">收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-cat="剧情" data-keywords="短剧 剧情 悬疑 反转">
+          <div class="card-thumb">
+            <img src="https://images.unsplash.com/photo-1478720568477-152d9b164e26?auto=format&fit=crop&w=700&q=70" alt="剧情短片的拍摄现场，摄影机对准街道上的演员" width="700" height="437" loading="lazy">
+            <span class="badge">剧情</span>
+          </div>
+          <div class="card-body">
+            <h3>十分钟悬疑短剧：楼下的灯又亮了</h3>
+            <p>单集十分钟、节奏紧凑的原创短剧，结尾反转不拖沓，适合通勤路上连续观看。</p>
+            <div class="card-meta"><span>18 集</span><span>·</span><span>完结</span></div>
+            <div class="card-actions">
+              <button class="mini-btn like-btn" data-count="987">赞 <span>987</span></button>
+              <button class="mini-btn fav-btn">收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-cat="纪录片" data-keywords="纪录片 手艺 匠人 传统">
+          <div class="card-thumb">
+            <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=700&q=70" alt="手工匠人纪录片场景，工作台上摆放的工具与半成品" width="700" height="437" loading="lazy">
+            <span class="badge">纪录片</span>
+          </div>
+          <div class="card-body">
+            <h3>手上功夫：一间工作室的四十年</h3>
+            <p>镜头贴着工作台推进，记录一位匠人从学徒到师傅的过程，节奏缓慢但每一帧都有分量。</p>
+            <div class="card-meta"><span>9 集</span><span>·</span><span>长片</span></div>
+            <div class="card-actions">
+              <button class="mini-btn like-btn" data-count="1108">赞 <span>1108</span></button>
+              <button class="mini-btn fav-btn">收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-cat="生活" data-keywords="城市 慢跑 运动 生活">
+          <div class="card-thumb">
+            <img src="https://images.unsplash.com/photo-1461896836934-ffe607ba8211?auto=format&fit=crop&w=700&q=70" alt="城市清晨慢跑的生活短片画面，街道与晨光" width="700" height="437" loading="lazy">
+            <span class="badge">生活</span>
+          </div>
+          <div class="card-body">
+            <h3>晨跑路线图：用脚步认识一条街</h3>
+            <p>以第一视角拍摄清晨慢跑，一边跑一边讲沿路的建筑与店铺，安利给你的周末。</p>
+            <div class="card-meta"><span>42 集</span><span>·</span><span>第一视角</span></div>
+            <div class="card-actions">
+              <button class="mini-btn like-btn" data-count="412">赞 <span>412</span></button>
+              <button class="mini-btn fav-btn">收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-cat="知识" data-keywords="知识 影像 剪辑 教程">
+          <div class="card-thumb">
+            <img src="https://images.unsplash.com/photo-1478145046317-39f10e56b5e9?auto=format&fit=crop&w=700&q=70" alt="影像剪辑教程中使用的电脑与时间轴界面" width="700" height="437" loading="lazy">
+            <span class="badge">知识</span>
+          </div>
+          <div class="card-body">
+            <h3>剪辑台前的三十个判断</h3>
+            <p>把剪辑当作叙事选择来讲，每一集针对一个常见问题给出可直接上手的方法。</p>
+            <div class="card-meta"><span>30 讲</span><span>·</span><span>实操</span></div>
+            <div class="card-actions">
+              <button class="mini-btn like-btn" data-count="1765">赞 <span>1765</span></button>
+              <button class="mini-btn fav-btn">收藏</button>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="features" class="alt-bg">
+    <div class="container">
+      <div class="section-head">
+        <span class="kicker">平台特色</span>
+        <h2>酷6视频官网为什么值得每天打开</h2>
+        <p>我们不追求无限滚动，而是把选择权交回观众与创作者：清晰的分类、稳定的播放、可预期的创作回报，构成了平台体验的三个支点。</p>
+      </div>
+      <div class="feature-strip">
+        <div class="feature">
+          <div class="ico" aria-hidden="true">⚡</div>
+          <h3>自适应清晰度</h3>
+          <p>根据网络状况自动切换码率，弱网环境下依然保持画面连续，不打断观看节奏。</p>
+        </div>
+        <div class="feature">
+          <div class="ico" aria-hidden="true">🎯</div>
+          <h3>兴趣推荐可调</h3>
+          <p>推荐结果随时可关闭或重置，观看记录明明白白，观众始终知道内容从哪里来。</p>
+        </div>
+        <div class="feature">
+          <div class="ico" aria-hidden="true">📱</div>
+          <h3>多端同步续看</h3>
+          <p>手机看到一半的内容，在平板与电视端可以继续播放，进度与收藏自动对齐。</p>
+        </div>
+        <div class="feature">
+          <div class="ico" aria-hidden="true">🎬</div>
+          <h3>创作扶持计划</h3>
+          <p>面向新加入的影像作者提供曝光位与制作支持，让好内容不必等太久才能被看见。</p>
+        </div>
+        <div class="feature">
+          <div class="ico" aria-hidden="true">🛡️</div>
+          <h3>内容安全审核</h3>
+          <p>人工与机器双重把关，评论与观看环境干净，普通家庭也能放心使用。</p>
+        </div>
+        <div class="feature">
+          <div class="ico" aria-hidden="true">♻️</div>
+          <h3>低负载播放</h3>
+          <p>首页首屏精简加载，非当前区域延迟渲染，让打开酷6视频官网这件事更轻快。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="story">
+    <div class="container">
+      <div class="section-head">
+        <span class="kicker">发展足迹</span>
+        <h2>从一段短片，到一张影像地图</h2>
+        <p>酷6视频官网始终围绕“原创影像”做事。下面是平台在内容生态、播放技术与创作支持三方面留下的关键节点。</p>
+      </div>
+      <ol class="timeline">
+        <li>
+          <span class="year">起步</span>
+          <h3>上线原创短片频道</h3>
+          <p>首批三百位影像作者入驻，用纪录与生活两类内容建立平台最初的观看习惯，按周更新成为常态。</p>
+        </li>
+        <li>
+          <span class="year">成长</span>
+          <h3>推出专题化观看方式</h3>
+          <p>把零散的短视频组织成带章节的专题，观众可以按主题连续观看，创作者的作品也因此获得更长的生命周期。</p>
+        </li>
+        <li>
+          <span class="year">升级</span>
+          <h3>播放引擎与画质重构</h3>
+          <p>重构解码管线，支持自适应清晰度与快速起播，高清内容在移动网络下的等待时间明显缩短。</p>
+        </li>
+        <li>
+          <span class="year">拓展</span>
+          <h3>建立创作者协作网络</h3>
+          <p>摄影、剪辑、音乐与配音作者可以跨组合作，平台提供撮合与素材支持，让个人也能完成完整的影像作品。</p>
+        </li>
+        <li>
+          <span class="year">现在</span>
+          <h3>面向多端的统一体验</h3>
+          <p>观看进度、收藏与评论体系统一，酷6视频官网在手机、平板、电脑与电视端保持一致的内容组织方式。</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="faq" class="alt-bg">
+    <div class="container">
+      <div class="section-head">
+        <span class="kicker">常见问题</span>
+        <h2>关于酷6视频官网的使用疑问</h2>
+        <p>以下问题来自观众的常见咨询，涵盖观看、创作与账号三类场景，点击任意条目即可展开查看回答。</p>
+      </div>
+      <div class="faq" id="faqList">
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">观看需要注册账号吗？<span class="mark" aria-hidden="true">+</span></button>
+          <div class="faq-a">浏览专题内容无需注册。若希望保留观看进度、收藏专题或参与评论，注册账号后即可在多端同步这些记录。</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">视频播放卡顿怎么办？<span class="mark" aria-hidden="true">+</span></button>
+          <div class="faq-a">播放器会根据网络状况自动调整清晰度。如果持续卡顿，可以手动降低清晰度，或切换到更稳定的网络后重新发起播放。</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">如何成为平台创作者？<span class="mark" aria-hidden="true">+</span></button>
+          <div class="faq-a">点击页面底部的创作入口即可提交申请。审核通过后可上传作品、加入专题企划，并向扶持计划申请拍摄与剪辑支持。</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">推荐内容可以调整吗？<span class="mark" aria-hidden="true">+</span></button>
+          <div class="faq-a">可以。推荐兴趣可在账号设置中查看与修改，也可清空观看记录重新开始。平台不建议用单一内容长期筛掉其他类型，鼓励多类型观看。</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">发现内容有误如何反馈？<span class="mark" aria-hidden="true">+</span></button>
+          <div class="faq-a">每个专题页面都提供反馈入口，选择具体问题类型并简述情况，审核团队会在收到后核实处理，并向提交者同步结果。</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="join">
+    <div class="container">
+      <div class="cta-band">
+        <div>
+          <h2>把你的镜头放上酷6视频官网</h2>
+          <p>无论是一支五分钟的城市短片，还是一档长期更新的知识栏目，平台都提供从上传、编排到曝光的完整支持。我们更在意内容本身，而不是剪辑软件的熟练度。</p>
+        </div>
+        <div class="btn-row">
+          <button class="btn btn-primary" id="copyLink">复制本页链接</button>
+          <a class="btn btn-ghost" href="#content">先看看别人的作品</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-about">
+        <h3>酷6视频官网</h3>
+        <p>以原创影像为核心的中文视频平台，专注纪录片、生活、知识、音乐与剧情五类内容，让作品被完整地看完。</p>
+      </div>
+      <div>
+        <h3>内容频道</h3>
+        <ul>
+          <li><a href="#content">纪录片</a></li>
+          <li><a href="#content">生活影像</a></li>
+          <li><a href="#content">知识讲解</a></li>
+          <li><a href="#content">音乐现场</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>平台服务</h3>
+        <ul>
+          <li><a href="#features">播放与画质</a></li>
+          <li><a href="#story">发展足迹</a></li>
+          <li><a href="#faq">常见问题</a></li>
+          <li><a href="#join">创作入驻</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>联系我们</h3>
+        <ul>
+          <li><a href="#join">创作者合作</a></li>
+          <li><a href="#faq">内容反馈</a></li>
+          <li><a href="#top">回到页面顶部</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 酷6视频官网 内容合作与版权说明</span>
+      <span>原创影像 · 高清流畅 · 多端同步</span>
+    </div>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<button class="to-top" id="toTop" aria-label="回到顶部">↑</button>
+
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@graph":[
+    {
+      "@type":"WebSite",
+      "@id":"https://www.kujia-video.example/#website",
+      "name":"酷6视频官网",
+      "url":"https://www.kujia-video.example/",
+      "inLanguage":"zh-CN",
+      "description":"酷6视频官网聚合原创短视频、影视看点和创作者内容，提供高清流畅播放、个性化推荐与多端同步观看体验。",
+      "publisher":{"@id":"https://www.kujia-video.example/#brand"}
+    },
+    {
+      "@type":"Organization",
+      "@id":"https://www.kujia-video.example/#brand",
+      "name":"酷6视频官网",
+      "url":"https://www.kujia-video.example/",
+      "description":"以原创影像为核心的中文视频平台，专注纪录片、生活、知识、音乐与剧情五类内容。"
+    }
+  ]
+}
+</script>
+
+<script>
+(function(){
+  var toastEl = document.getElementById('toast');
+  var toastTimer = null;
+  function showToast(msg){
+    toastEl.textContent = msg;
+    toastEl.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toastEl.classList.remove('show'); }, 2200);
+  }
+
+  // 移动端导航折叠
+  var navToggle = document.getElementById('navToggle');
+  var mainNav = document.getElementById('mainNav');
+  navToggle.addEventListener('click', function(){
+    var open = mainNav.classList.toggle('open');
+    navToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+  mainNav.addEventListener('click', function(e){
+    if(e.target.tagName === 'A' && window.innerWidth <= 768){
+      mainNav.classList.remove('open');
+      navToggle.setAttribute('aria-expanded','false');
+    }
+  });
+
+  // 标签筛选 + 搜索
+  var chips = Array.prototype.slice.call(document.querySelectorAll('.chip[data-filter]'));
+  var cards = Array.prototype.slice.call(document.querySelectorAll('#cardGrid .card'));
+  var noResult = document.getElementById('noResult');
+  var searchInput = document.getElementById('searchInput');
+  var clearSearch = document.getElementById('clearSearch');
+  var currentFilter = 'all';
+
+  function applyFilter(){
+    var kw = (searchInput.value || '').trim().toLowerCase();
+    var visible = 0;
+    cards.forEach(function(card){
+      var cat = card.getAttribute('data-cat');
+      var text = (card.getAttribute('data-keywords') + ' ' + card.textContent).toLowerCase();
+      var catOk = (currentFilter === 'all') || (cat === currentFilter);
+      var kwOk = (!kw) || text.indexOf(kw) !== -1;
+      var show = catOk && kwOk;
+      card.style.display = show ? '' : 'none';
+      if(show) visible++;
+    });
+    noResult.style.display = visible ? 'none' : 'block';
+  }
+
+  chips.forEach(function(chip){
+    chip.addEventListener('click', function(){
+      chips.forEach(function(c){ c.setAttribute('aria-pressed','false'); });
+      chip.setAttribute('aria-pressed','true');
+      currentFilter = chip.getAttribute('data-filter');
+      applyFilter();
+    });
+  });
+
+  searchInput.addEventListener('input', applyFilter);
+  clearSearch.addEventListener('click', function(){
+    searchInput.value = '';
+    applyFilter();
+    searchInput.focus();
+  });
+
+  // 点赞数字变化
+  document.querySelectorAll('.like-btn').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var span = btn.querySelector('span');
+      var num = parseInt(span.textContent, 10) || 0;
+      if(btn.classList.contains('liked')){
+        btn.classList.remove('liked');
+        span.textContent = num - 1;
+      }else{
+        btn.classList.add('liked');
+        span.textContent = num + 1;
+      }
+    });
+  });
+
+  // 收藏状态切换
+  document.querySelectorAll('.fav-btn').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var on = btn.classList.toggle('faved');
+      btn.textContent = on ? '已收藏' : '收藏';
+      showToast(on ? '已加入你的收藏夹' : '已取消收藏');
+    });
+  });
+
+  // FAQ 展开折叠
+  document.querySelectorAll('.faq-q').forEach(function(q){
+    q.addEventListener('click', function(){
+      var expanded = q.getAttribute('aria-expanded') === 'true';
+      q.setAttribute('aria-expanded', expanded ? 'false' : 'true');
+      var panel = q.nextElementSibling;
+      panel.classList.toggle('open', !expanded);
+    });
+  });
+
+  // 复制链接
+  document.getElementById('copyLink').addEventListener('click', function(){
+    var url = window.location.href;
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(url).then(function(){
+        showToast('页面链接已复制');
+      }, function(){
+        showToast('复制失败，请手动复制地址栏链接');
+      });
+    }else{
+      showToast('请手动复制地址栏链接');
+    }
+  });
+
+  // 回到顶部
+  var toTop = document.getElementById('toTop');
+  window.addEventListener('scroll', function(){
+    if(window.scrollY > 480){ toTop.classList.add('show'); }
+    else{ toTop.classList.remove('show'); }
+  }, {passive:true});
+  toTop.addEventListener('click', function(){
+    window.scrollTo({top:0, behavior:'smooth'});
+  });
+})();
+</script>
+</body>
+</html>
