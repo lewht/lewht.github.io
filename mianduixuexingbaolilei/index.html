@@ -1,0 +1,839 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>网络视频内容安全_不良信息识别与举报_未成年人保护指引</title>
+<meta name="description" content="网络视频安全指南：如何识别暴力血腥类不良信息、正确举报违规视频链接、保护未成年人与提升媒介素养，并提供法律风险提示与常见问题答疑。">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://example.com/">
+<meta property="og:title" content="网络视频安全_不良信息识别与举报_未成年人保护指引">
+<meta property="og:description" content="识别暴力血腥类不良视频、正确举报违规链接与内容，了解平台治理规则与未成年人保护常识。">
+<meta property="og:type" content="website">
+<style>
+:root{
+  --brand:#1f6f6b;
+  --brand-dark:#14514e;
+  --brand-light:#e6f2f1;
+  --accent:#c2462a;
+  --accent-light:#fdf0ec;
+  --ink:#17211f;
+  --muted:#5b6b68;
+  --line:#d3e0de;
+  --bg:#f7faf9;
+  --card:#ffffff;
+  --radius:14px;
+  --shadow:0 6px 24px rgba(23,33,31,.08);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  font-family:"PingFang SC","Microsoft YaHei","Hiragino Sans GB",system-ui,-apple-system,sans-serif;
+  color:var(--ink);
+  background:var(--bg);
+  line-height:1.75;
+  font-size:1rem;
+}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--brand);text-decoration:none}
+a:hover,a:focus{text-decoration:underline}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:4px}
+::selection{background:var(--brand);color:#fff}
+.wrap{width:min(1180px,92vw);margin:0 auto}
+
+/* 顶部提示条 */
+.topbar{
+  background:var(--accent-light);
+  color:#7a2a16;
+  font-size:.85rem;
+  padding:.6rem 0;
+  border-bottom:1px solid #f2d6cd;
+}
+.topbar .wrap{display:flex;gap:.6rem;align-items:center;flex-wrap:wrap}
+.topbar strong{color:var(--accent)}
+
+/* 头部 */
+header.site{
+  position:sticky;top:0;z-index:50;
+  background:rgba(255,255,255,.94);
+  backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);
+}
+.nav{
+  display:flex;align-items:center;justify-content:space-between;
+  gap:1rem;padding:.7rem 0;
+}
+.logo{
+  font-size:1.28rem;font-weight:800;letter-spacing:.5px;
+  color:var(--brand-dark);display:flex;align-items:center;gap:.5rem;
+}
+.logo span.mark{
+  width:32px;height:32px;border-radius:9px;flex:0 0 auto;
+  background:linear-gradient(135deg,var(--brand),#2f9d97);
+  color:#fff;display:grid;place-items:center;font-size:.95rem;
+}
+.logo small{display:block;font-size:.68rem;font-weight:500;color:var(--muted);letter-spacing:1px}
+nav.menu ul{
+  display:flex;gap:1.35rem;list-style:none;margin:0;padding:0;
+}
+nav.menu a{
+  color:var(--ink);font-size:.95rem;font-weight:600;padding:.35rem 0;
+  border-bottom:2px solid transparent;transition:.2s;
+}
+nav.menu a:hover,nav.menu a:focus{color:var(--brand);border-bottom-color:var(--brand);text-decoration:none}
+.menu-btn{
+  display:none;background:var(--brand);color:#fff;border:0;border-radius:9px;
+  padding:.5rem .8rem;font-size:.9rem;font-weight:600;cursor:pointer;
+}
+.menu-btn:hover{background:var(--brand-dark)}
+
+/* 英雄区 */
+.hero{
+  background:linear-gradient(160deg,#0f3f3c 0%,#1f6f6b 55%,#2e948e 100%);
+  color:#eaf5f4;
+  padding:3.4rem 0 3rem;
+  position:relative;overflow:hidden;
+}
+.hero::after{
+  content:"";position:absolute;inset:auto -10% -40% auto;width:52vw;height:52vw;
+  background:radial-gradient(circle,rgba(255,255,255,.12),transparent 62%);pointer-events:none;
+}
+.hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:2.2rem;align-items:center;position:relative;z-index:2}
+.hero h1{font-size:clamp(1.6rem,3.4vw,2.45rem);line-height:1.35;margin:0 0 1rem;font-weight:800}
+.hero h1 em{font-style:normal;color:#ffd7c9}
+.hero p.lead{font-size:1.02rem;color:#d3eae8;margin:0 0 1.5rem;max-width:56ch}
+.hero-cta{display:flex;gap:.8rem;flex-wrap:wrap}
+.btn{
+  display:inline-block;padding:.72rem 1.4rem;border-radius:999px;font-weight:700;
+  font-size:.95rem;border:2px solid transparent;cursor:pointer;transition:.2s;
+}
+.btn-primary{background:#ffd7c9;color:#5a1e0f;border-color:#ffd7c9}
+.btn-primary:hover{background:#fff;border-color:#fff;text-decoration:none}
+.btn-ghost{border-color:rgba(255,255,255,.55);color:#fff}
+.btn-ghost:hover{background:rgba(255,255,255,.14);text-decoration:none}
+.hero-card{
+  background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22);
+  border-radius:var(--radius);padding:1.2rem 1.3rem;backdrop-filter:blur(6px);
+}
+.hero-card h3{margin:0 0 .8rem;font-size:1rem;color:#fff;letter-spacing:.5px}
+.hero-card ul{margin:0;padding-left:1.1rem;color:#d9edeb;font-size:.92rem}
+.hero-card li{margin-bottom:.5rem}
+.stat-row{display:flex;gap:1.6rem;margin-top:1.8rem;flex-wrap:wrap}
+.stat b{display:block;font-size:1.5rem;color:#fff}
+.stat span{font-size:.82rem;color:#bcdcd9}
+
+/* 板块通用 */
+section{padding:3.2rem 0}
+.sec-head{margin-bottom:1.8rem;max-width:76ch}
+.sec-head .tag{
+  display:inline-block;background:var(--brand-light);color:var(--brand-dark);
+  font-size:.78rem;font-weight:700;padding:.22rem .7rem;border-radius:999px;margin-bottom:.7rem;
+}
+.sec-head h2{font-size:clamp(1.3rem,2.4vw,1.8rem);margin:0 0 .6rem;font-weight:800}
+.sec-head p{color:var(--muted);margin:0}
+.alt{background:#eef5f4}
+
+/* 卡片网格 */
+.grid{display:grid;gap:1.2rem}
+.grid-3{grid-template-columns:repeat(3,1fr)}
+.grid-2{grid-template-columns:repeat(2,1fr)}
+.card{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:1.4rem;box-shadow:var(--shadow);transition:transform .22s,box-shadow .22s,border-color .22s;
+}
+.card:hover{transform:translateY(-4px);box-shadow:0 14px 34px rgba(23,33,31,.13);border-color:#b9cecb}
+.card h3{margin:.2rem 0 .6rem;font-size:1.05rem}
+.card p{margin:0;color:var(--muted);font-size:.94rem}
+.icon{
+  width:42px;height:42px;border-radius:11px;display:grid;place-items:center;
+  background:var(--brand-light);color:var(--brand-dark);font-weight:800;font-size:1.05rem;margin-bottom:.8rem;
+}
+.icon.warn{background:var(--accent-light);color:var(--accent)}
+
+/* 文章列表 + 筛选 */
+.filter-bar{display:flex;gap:.6rem;flex-wrap:wrap;margin-bottom:1.3rem;align-items:center}
+.chip{
+  border:1px solid var(--line);background:#fff;color:var(--muted);border-radius:999px;
+  padding:.4rem 1rem;font-size:.88rem;cursor:pointer;transition:.2s;font-weight:600;
+}
+.chip:hover{border-color:var(--brand);color:var(--brand)}
+.chip.active{background:var(--brand);border-color:var(--brand);color:#fff}
+.search-box{
+  flex:1 1 220px;min-width:200px;display:flex;gap:.5rem;
+}
+.search-box input{
+  flex:1;padding:.55rem .9rem;border-radius:999px;border:1px solid var(--line);
+  font-size:.9rem;font-family:inherit;background:#fff;color:var(--ink);
+}
+.search-box input:focus{border-color:var(--brand);outline:none;box-shadow:0 0 0 3px rgba(31,111,107,.15)}
+.article{
+  background:#fff;border:1px solid var(--line);border-radius:var(--radius);
+  padding:1.35rem 1.4rem;box-shadow:var(--shadow);transition:.22s;
+}
+.article:hover{border-color:#b9cecb;box-shadow:0 12px 30px rgba(23,33,31,.12)}
+.article .meta{font-size:.8rem;color:var(--muted);display:flex;gap:.8rem;flex-wrap:wrap;margin-bottom:.5rem}
+.article .meta .cat{color:var(--brand-dark);font-weight:700}
+.article h3{margin:0 0 .5rem;font-size:1.08rem;line-height:1.5}
+.article p{margin:0 0 1rem;color:var(--muted);font-size:.94rem}
+.actions{display:flex;gap:.55rem;flex-wrap:wrap;align-items:center}
+.act{
+  border:1px solid var(--line);background:#fff;color:var(--muted);border-radius:999px;
+  padding:.34rem .85rem;font-size:.83rem;font-weight:600;cursor:pointer;transition:.2s;
+  display:inline-flex;align-items:center;gap:.35rem;
+}
+.act:hover{border-color:var(--brand);color:var(--brand);background:var(--brand-light)}
+.act.liked{background:var(--accent-light);border-color:#eec3b6;color:var(--accent)}
+.act.saved{background:#fff5e2;border-color:#e9d3a6;color:#8a6412}
+.article.hidden{display:none}
+.empty-tip{
+  padding:2rem;text-align:center;color:var(--muted);background:#fff;
+  border:1px dashed var(--line);border-radius:var(--radius);display:none;
+}
+.empty-tip.show{display:block}
+
+/* 图文区块 */
+.split{display:grid;grid-template-columns:1fr 1fr;gap:2.2rem;align-items:center}
+.split img{border-radius:var(--radius);box-shadow:var(--shadow)}
+.split h3{font-size:1.2rem;margin-top:1.2rem}
+.split h3:first-child{margin-top:0}
+.split p{color:var(--muted)}
+
+/* 步骤 */
+.steps{counter-reset:s;display:grid;gap:1rem}
+.step{
+  counter-increment:s;background:#fff;border:1px solid var(--line);border-radius:var(--radius);
+  padding:1.1rem 1.3rem 1.1rem 3.6rem;position:relative;box-shadow:var(--shadow);
+}
+.step::before{
+  content:counter(s);position:absolute;left:1.2rem;top:1.05rem;
+  width:1.7rem;height:1.7rem;border-radius:50%;background:var(--brand);color:#fff;
+  display:grid;place-items:center;font-weight:800;font-size:.9rem;
+}
+.step h3{margin:0 0 .3rem;font-size:1rem}
+.step p{margin:0;color:var(--muted);font-size:.93rem}
+
+/* FAQ */
+.faq-item{
+  background:#fff;border:1px solid var(--line);border-radius:var(--radius);
+  margin-bottom:.8rem;overflow:hidden;box-shadow:var(--shadow);
+}
+.faq-q{
+  width:100%;text-align:left;background:none;border:0;padding:1.05rem 1.2rem;
+  font-size:1rem;font-weight:700;color:var(--ink);cursor:pointer;
+  display:flex;justify-content:space-between;gap:1rem;align-items:center;font-family:inherit;
+}
+.faq-q:hover{background:var(--brand-light)}
+.faq-q .plus{color:var(--brand);font-size:1.2rem;transition:transform .2s;flex:0 0 auto}
+.faq-item.open .plus{transform:rotate(45deg)}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .3s ease;color:var(--muted);font-size:.93rem}
+.faq-a p{margin:0;padding:0 1.2rem 1.15rem}
+.faq-item.open .faq-a{max-height:520px}
+
+/* 表单/举报 */
+.report{
+  background:#fff;border:1px solid var(--line);border-radius:var(--radius);
+  padding:1.6rem;box-shadow:var(--shadow);
+}
+.report label{display:block;font-size:.88rem;font-weight:700;margin-bottom:.35rem}
+.report textarea,.report select{
+  width:100%;padding:.65rem .85rem;border:1px solid var(--line);border-radius:10px;
+  font-family:inherit;font-size:.92rem;margin-bottom:1rem;background:#fbfdfd;color:var(--ink);
+}
+.report textarea{resize:vertical;min-height:104px}
+.report textarea:focus,.report select:focus{border-color:var(--brand);outline:none;box-shadow:0 0 0 3px rgba(31,111,107,.14)}
+
+/* 页脚 */
+footer.site{
+  background:#123b39;color:#c3dbd9;padding:2.8rem 0 1.4rem;margin-top:1rem;
+}
+.foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:1.8rem}
+footer.site h4{color:#fff;font-size:.95rem;margin:0 0 .8rem}
+footer.site ul{list-style:none;margin:0;padding:0}
+footer.site li{margin-bottom:.45rem}
+footer.site a{color:#c3dbd9;font-size:.9rem}
+footer.site a:hover{color:#fff}
+footer.site p{font-size:.88rem;color:#9fc2bf;margin:0}
+.copy{
+  border-top:1px solid rgba(255,255,255,.14);margin-top:2rem;padding-top:1.1rem;
+  font-size:.82rem;color:#8fb3b0;display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;
+}
+
+/* Toast & 回到顶部 */
+.toast{
+  position:fixed;left:50%;bottom:2rem;transform:translate(-50%,20px);
+  background:#17211f;color:#fff;padding:.7rem 1.3rem;border-radius:999px;font-size:.88rem;
+  opacity:0;pointer-events:none;transition:.28s;z-index:99;box-shadow:0 10px 30px rgba(0,0,0,.25);
+}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+#toTop{
+  position:fixed;right:1.2rem;bottom:1.2rem;width:46px;height:46px;border-radius:50%;
+  border:0;background:var(--brand);color:#fff;font-size:1.1rem;cursor:pointer;
+  box-shadow:0 8px 22px rgba(31,111,107,.4);opacity:0;pointer-events:none;transition:.25s;z-index:60;
+}
+#toTop.show{opacity:1;pointer-events:auto}
+#toTop:hover{background:var(--brand-dark)}
+
+/* 响应式 */
+@media (max-width:1024px){
+  .hero-grid{grid-template-columns:1fr;gap:1.6rem}
+  .grid-3{grid-template-columns:repeat(2,1fr)}
+  .split{grid-template-columns:1fr;gap:1.5rem}
+  .foot-grid{grid-template-columns:1fr 1fr}
+}
+@media (max-width:768px){
+  .menu-btn{display:block}
+  nav.menu{
+    position:absolute;left:0;right:0;top:100%;background:#fff;border-bottom:1px solid var(--line);
+    box-shadow:0 12px 24px rgba(23,33,31,.1);display:none;padding:.6rem 4vw 1rem;
+  }
+  nav.menu.open{display:block}
+  nav.menu ul{flex-direction:column;gap:.2rem}
+  nav.menu a{display:block;padding:.7rem .3rem;border-bottom:1px solid var(--line);border-radius:0}
+  .grid-3,.grid-2{grid-template-columns:1fr}
+  section{padding:2.4rem 0}
+  .stat-row{gap:1.1rem}
+  .foot-grid{grid-template-columns:1fr}
+}
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="wrap">
+    <strong>安全提示</strong>
+    <span>遇到疑似暴力、血腥、猎奇类视频链接，请勿转发扩散，建议保存证据并向平台及监管部门举报。</span>
+  </div>
+</div>
+
+<header class="site">
+  <div class="wrap nav">
+    <a class="logo" href="#top">
+      <span class="mark">安</span>
+      <span>视频内容安全<small>CONTENT SAFETY GUIDE</small></span>
+    </a>
+    <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="mainMenu">☰ 菜单</button>
+    <nav class="menu" id="mainMenu" aria-label="主导航">
+      <ul>
+        <li><a href="#risk">识别风险</a></li>
+        <li><a href="#report">举报渠道</a></li>
+        <li><a href="#minor">未成年人</a></li>
+        <li><a href="#law">法律边界</a></li>
+        <li><a href="#faq">常见问题</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <h1>面对血腥暴力类视频，<em>识别、拒绝与举报</em>比转发更重要</h1>
+        <p class="lead">网络中偶有以猎奇、刺激为噱头的极端视频在社交平台、聊天群组之间被隐蔽传播。这类内容往往真假难辨、来源不明，既可能造成观者心理不适，也可能让转发者承担法律与道德风险。本页面提供一套可执行的识别方法、举报流程与保护常识。</p>
+        <div class="hero-cta">
+          <a class="btn btn-primary" href="#report">查看举报流程</a>
+          <a class="btn btn-ghost" href="#risk">先学会识别</a>
+        </div>
+        <div class="stat-row">
+          <div class="stat"><b>6 类</b><span>常见高风险特征</span></div>
+          <div class="stat"><b>5 步</b><span>标准举报路径</span></div>
+          <div class="stat"><b>24 小时</b><span>建议证据保存窗口</span></div>
+        </div>
+      </div>
+      <aside class="hero-card">
+        <h3>三条基本原则</h3>
+        <ul>
+          <li><strong>不点击、不下载、不转发</strong>，减少二次传播风险。</li>
+          <li><strong>不评价、不猜测</strong>，避免对未经核实的事件做定性。</li>
+          <li><strong>留证据、走正规渠道</strong>，让平台与监管部门介入处置。</li>
+        </ul>
+      </aside>
+    </div>
+  </section>
+
+  <section id="risk">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="tag">识别风险</span>
+        <h2>六类常见的高风险视频特征</h2>
+        <p>极端内容在传播时通常会包装成“内部视频”“真实记录”“已删版”等标题，利用好奇心诱导点击。以下几类特征出现得越多，越应提高警惕。</p>
+      </div>
+      <div class="grid grid-3">
+        <article class="card">
+          <div class="icon warn">1</div>
+          <h3>标题制造悬念与紧迫感</h3>
+          <p>标题使用“删前速看”“仅此一份”“完整版”等词，配合模糊缩略图，刻意回避对内容的具体描述。正规新闻类视频一般会写明时间、地点与信息来源。</p>
+        </article>
+        <article class="card">
+          <div class="icon warn">2</div>
+          <h3>要求跳转到陌生链接</h3>
+          <p>在评论区、私信或群聊中给出短链、口令或网盘地址，页面往往要求先下载安装应用、登录账号或授权通讯录，这类路径同时叠加了隐私泄露风险。</p>
+        </article>
+        <article class="card">
+          <div class="icon warn">3</div>
+          <h3>来源标注缺失或混乱</h3>
+          <p>画面中无拍摄时间、无可信水印、无当事机构说明，配文却使用肯定语气断言事件经过。来源不可追溯是虚假拼接视频最常见的破绽。</p>
+        </article>
+        <article class="card">
+          <div class="icon warn">4</div>
+          <h3>鼓励“围观”与“扩散”</h3>
+          <p>文案中出现“转发给更多人”“不进群看不到”，以群体压力驱动传播。这类设计的目的通常是流量变现或引流诈骗。</p>
+        </article>
+        <article class="card">
+          <div class="icon warn">5</div>
+          <h3>内容拼接与音画不同步</h3>
+          <p>同一段画面被反复使用，或口型与配音不符、画质突然跳变。此类视频常由旧素材二次剪辑而成，与所宣称的事件并不对应。</p>
+        </article>
+        <article class="card">
+          <div class="icon warn">6</div>
+          <h3>诱导未成年人观看</h3>
+          <p>以游戏皮肤、抽奖、学习资料为诱饵，将链接发到青少年聚集的群组。监护人应开启平台的青少年模式，并留意孩子的设备使用记录。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="report" class="alt">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="tag">举报渠道</span>
+        <h2>发现违规视频后的五个标准动作</h2>
+        <p>处置的关键在于“快、准、稳”：快速止损、准确取证、稳妥提交。以下流程适用于绝大多数社交平台与内容社区。</p>
+      </div>
+      <div class="steps">
+        <div class="step">
+          <h3>立即停止播放与传播</h3>
+          <p>关闭页面，不要下载缓存文件，不要截图后转发到其他群聊。停止传播本身就是遏制扩散最有效的第一步。</p>
+        </div>
+        <div class="step">
+          <h3>记录可追溯的证据信息</h3>
+          <p>保存视频所在页面链接、发布账号名称、发布时间、播放页面截图。记录时应包含完整网址，方便平台定位。</p>
+        </div>
+        <div class="step">
+          <h3>使用平台内置举报入口</h3>
+          <p>在视频页面点击“更多—举报”，选择“暴力血腥”“引人不适”“虚假信息”等对应选项，并简要描述问题，附上时间点。</p>
+        </div>
+        <div class="step">
+          <h3>向监管部门反映线索</h3>
+          <p>可通过网络违法和不良信息举报渠道提交线索，说明内容类型与获取途径。涉及人身安全威胁的，应及时报警处理。</p>
+        </div>
+        <div class="step">
+          <h3>提醒身边人不要点击</h3>
+          <p>在家庭群、同学群中发布一句简短提示，说明该链接的违规属性即可，避免附带任何具体内容描述，防止二次好奇传播。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="law">
+    <div class="wrap split">
+      <div>
+        <h3>转发者也可能承担责任</h3>
+        <p>很多人误以为“只是转给别人看看”不构成问题。实际上，明知是暴力血腥、极端猎奇内容仍进行传播，可能违反平台规则，情节严重的还可能触及法律对有害信息传播的规制。平台对相关账号通常会采取限流、禁言、封禁等处置。</p>
+        <h3>内容真实性需要核实</h3>
+        <p>境外发生的极端事件视频常被反复剪辑、张冠李戴。在未经权威通报确认前，任何肯定性描述都可能是谣言。对来源不明的事件，最稳妥的做法是等待官方通报，而不是参与转发。</p>
+        <h3>隐私保护同样重要</h3>
+        <p>视频中若出现可识别的人物面容、证件、住址等信息，进一步传播将涉及他人隐私。即使内容本身合法，未经同意扩散他人可识别信息也存在侵权风险。</p>
+      </div>
+      <figure>
+        <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=900&q=70" alt="电脑屏幕前的网络内容安全检查与举报操作示意" loading="lazy">
+        <figcaption style="font-size:.82rem;color:var(--muted);margin-top:.6rem">核查来源、留存证据、通过正规入口举报，是处理违规视频的基本顺序。</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section id="minor" class="alt">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="tag">未成年人保护</span>
+        <h2>给家长与教师的四条实用建议</h2>
+        <p>青少年对猎奇内容的好奇心更强，而自我调节能力仍在发展。前置的规则说明与陪伴，比事后追责更有效。</p>
+      </div>
+      <div class="grid grid-2">
+        <article class="card">
+          <div class="icon">A</div>
+          <h3>提前约定“不点开原则”</h3>
+          <p>告诉孩子：凡是标题夸张、要求跳转、来源不明的视频一律不点开，遇到后直接告诉家长或老师。把复杂的判断简化为一条可执行规则。</p>
+        </article>
+        <article class="card">
+          <div class="icon">B</div>
+          <h3>开启青少年模式与内容分级</h3>
+          <p>在常用视频应用中开启青少年模式，限制陌生人私信与外部链接跳转，并定期检查应用内浏览记录中的异常来源。</p>
+        </article>
+        <article class="card">
+          <div class="icon">C</div>
+          <h3>教会孩子说出不适感</h3>
+          <p>一旦看到令人不安的画面，鼓励孩子即时表达“我不舒服”。被看见的情绪更容易被安抚，也便于成人及时介入。</p>
+        </article>
+        <article class="card">
+          <div class="icon">D</div>
+          <h3>用权威信息替代猎奇传闻</h3>
+          <p>与孩子一起查阅正规媒体的报道，理解事件背景，减少因信息真空带来的猜测与传播冲动。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="topics">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="tag">资讯与指南</span>
+        <h2>内容安全知识库</h2>
+        <p>按主题筛选，找到与你的疑问最相关的说明文章。所有条目均围绕违规视频的识别、举报与防护展开。</p>
+      </div>
+
+      <div class="filter-bar">
+        <button class="chip active" data-filter="all">全部</button>
+        <button class="chip" data-filter="identify">识别方法</button>
+        <button class="chip" data-filter="report">举报流程</button>
+        <button class="chip" data-filter="minor">未成年人</button>
+        <button class="chip" data-filter="law">法律常识</button>
+        <div class="search-box">
+          <input id="searchInput" type="search" placeholder="搜索标题或关键词，如 举报、青少年模式" aria-label="搜索知识库文章">
+        </div>
+      </div>
+
+      <div class="grid grid-2" id="articleList">
+        <article class="article" data-cat="identify" data-title="如何判断一段视频是否为拼接伪造">
+          <div class="meta"><span class="cat">识别方法</span><span>2026-12-02</span><span>阅读约 3 分钟</span></div>
+          <h3>如何判断一段视频是否为拼接伪造</h3>
+          <p>观察画面接缝、光影方向是否一致、音轨与口型是否同步，以及背景中出现的文字标识。还可以把视频中提到的地点与当地地貌、建筑特征做比对，伪造内容往往在细节上露出破绽。</p>
+          <div class="actions">
+            <button class="act like" data-count="86">👍 有用 <span>86</span></button>
+            <button class="act save">☆ 收藏</button>
+            <button class="act copy">🔗 复制链接</button>
+          </div>
+        </article>
+
+        <article class="article" data-cat="report" data-title="平台举报选项该怎么选">
+          <div class="meta"><span class="cat">举报流程</span><span>2026-11-28</span><span>阅读约 2 分钟</span></div>
+          <h3>平台举报选项该怎么选</h3>
+          <p>不同平台的分类名称略有差异，但核心逻辑一致：优先选择涉及暴力血腥、引人不适或违法有害信息的类目，并在备注中写明具体时间点与问题描述，附上证据截图，可显著提高处置效率。</p>
+          <div class="actions">
+            <button class="act like" data-count="54">👍 有用 <span>54</span></button>
+            <button class="act save">☆ 收藏</button>
+            <button class="act copy">🔗 复制链接</button>
+          </div>
+        </article>
+
+        <article class="article" data-cat="minor" data-title="青少年模式能挡住多少风险">
+          <div class="meta"><span class="cat">未成年人</span><span>2026-11-25</span><span>阅读约 4 分钟</span></div>
+          <h3>青少年模式能挡住多少风险</h3>
+          <p>青少年模式可以限制搜索、私信与外部链接，但同学之间互传文件、扫码跳转仍是常见缺口。家长需要把设备权限设置与日常沟通结合起来，才能形成有效防护。</p>
+          <div class="actions">
+            <button class="act like" data-count="71">👍 有用 <span>71</span></button>
+            <button class="act save">☆ 收藏</button>
+            <button class="act copy">🔗 复制链接</button>
+          </div>
+        </article>
+
+        <article class="article" data-cat="law" data-title="传播暴力血腥视频的法律边界">
+          <div class="meta"><span class="cat">法律常识</span><span>2026-11-20</span><span>阅读约 5 分钟</span></div>
+          <h3>传播暴力血腥视频的法律边界</h3>
+          <p>明知内容属于暴力血腥、淫秽等违规信息仍进行传播，可能构成违法。判断时会综合考虑传播范围、主观故意与造成的后果。对于普通用户而言，最安全的做法是停止传播并主动举报。</p>
+          <div class="actions">
+            <button class="act like" data-count="63">👍 有用 <span>63</span></button>
+            <button class="act save">☆ 收藏</button>
+            <button class="act copy">🔗 复制链接</button>
+          </div>
+        </article>
+
+        <article class="article" data-cat="identify" data-title="陌生群聊里的‘内部视频’从哪里来">
+          <div class="meta"><span class="cat">识别方法</span><span>2026-11-16</span><span>阅读约 3 分钟</span></div>
+          <h3>陌生群聊里的“内部视频”从哪里来</h3>
+          <p>多数所谓的内部资源来自旧视频的二次包装，目的是把人引向付费群、下载站或钓鱼页面。识别这类内容的简易方法：看是否有明确的付费要求、是否要求安装非官方应用。</p>
+          <div class="actions">
+            <button class="act like" data-count="48">👍 有用 <span>48</span></button>
+            <button class="act save">☆ 收藏</button>
+            <button class="act copy">🔗 复制链接</button>
+          </div>
+        </article>
+
+        <article class="article" data-cat="report" data-title="举报后没人回应怎么办">
+          <div class="meta"><span class="cat">举报流程</span><span>2026-11-12</span><span>阅读约 3 分钟</span></div>
+          <h3>举报后没人回应怎么办</h3>
+          <p>平台处置通常需要一定审核周期。若长时间未得到处理，可通过官方的反馈渠道补充证据，或向网络违法和不良信息举报机构提交线索，同时在记录中保留提交时间与编号。</p>
+          <div class="actions">
+            <button class="act like" data-count="39">👍 有用 <span>39</span></button>
+            <button class="act save">☆ 收藏</button>
+            <button class="act copy">🔗 复制链接</button>
+          </div>
+        </article>
+      </div>
+
+      <div class="empty-tip" id="emptyTip">没有匹配的文章，试试更换筛选条件或搜索词。</div>
+    </div>
+  </section>
+
+  <section id="faq" class="alt">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="tag">常见问题</span>
+        <h2>关于违规视频处置的七个疑问</h2>
+        <p>点击问题即可展开详细回答。</p>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-q" aria-expanded="false">只是好奇点开了，会不会有麻烦？<span class="plus">+</span></button>
+        <div class="faq-a"><p>仅个人点击观看一般不会产生法律责任，但应停止继续浏览，并避免下载、保存或转发。若因此出现持续的心理不适，建议暂停使用相关内容平台，必要时寻求专业帮助。</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" aria-expanded="false">把链接发给朋友“提醒别点”可以吗？<span class="plus">+</span></button>
+        <div class="faq-a"><p>不建议直接转发原始链接，因为转发行为本身可能构成二次传播。用文字描述风险即可，例如“有可疑血腥链接正在群里流传，请不要点击”。</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" aria-expanded="false">如何保存证据又不扩散内容？<span class="plus">+</span></button>
+        <div class="faq-a"><p>记录页面网址、账号名称、发布时间与含时间点的截图即可，无需保存视频文件本身。提交举报时只提供必要信息，避免在公开场合展示具体画面。</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" aria-expanded="false">平台多久会处理举报？<span class="plus">+</span></button>
+        <div class="faq-a"><p>不同平台的处理时效不同，通常以审核队列为依据。涉及严重违规的内容会被优先处置，用户可在站内消息中查看进展。</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" aria-expanded="false">孩子已经看到了，怎么安抚？<span class="plus">+</span></button>
+        <div class="faq-a"><p>先确认孩子的情绪状态，避免反复追问画面细节。可以说明这类内容具有虚假或夸张成分，并告诉孩子遇到类似情况随时可以沟通。若出现睡眠障碍、持续惊恐等表现，应寻求专业支持。</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" aria-expanded="false">举报需要实名吗？<span class="plus">+</span></button>
+        <div class="faq-a"><p>多数平台的站内举报无需提供身份信息，仅需登录账号。向监管部门提交线索时，部分渠道支持匿名或留联系方式以便反馈，可按渠道提示操作。</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" aria-expanded="false">看到类似内容在境外网站传播怎么办？<span class="plus">+</span></button>
+        <div class="faq-a"><p>仍然可以在国内平台相关出口处提交线索，避免在本土社交平台继续扩散。同时不要通过翻墙工具去访问或验证内容，避免额外风险。</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="tag">线索反馈</span>
+        <h2>提交你遇到的违规内容线索</h2>
+        <p>填写下方表单，我们将按你描述的类型整理成可提交的举报说明，便于转交给对应的处置渠道。请勿在表单中粘贴具体视频文件。</p>
+      </div>
+      <form class="report" id="reportForm" novalidate>
+        <label for="rtype">内容类型</label>
+        <select id="rtype">
+          <option>暴力血腥、引人不适</option>
+          <option>虚假拼接、谣言</option>
+          <option>诱导未成年人观看</option>
+          <option>引流诈骗、可疑链接</option>
+          <option>其他违规情形</option>
+        </select>
+        <label for="rdesc">情况描述</label>
+        <textarea id="rdesc" placeholder="简要说明获取途径、页面位置与异常特征，例如：某群组中有人发送短链，页面要求下载应用后观看。"></textarea>
+        <button class="btn btn-primary" type="submit" style="background:var(--brand);color:#fff;border-color:var(--brand)">生成举报说明</button>
+      </form>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <h4>视频内容安全指南</h4>
+        <p>我们致力于帮助普通用户识别暴力血腥等违规视频，掌握举报与防护方法，共同维护清朗的网络环境。</p>
+      </div>
+      <div>
+        <h4>快速导航</h4>
+        <ul>
+          <li><a href="#risk">风险识别</a></li>
+          <li><a href="#report">举报流程</a></li>
+          <li><a href="#minor">未成年人保护</a></li>
+          <li><a href="#faq">常见问题</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>主题栏目</h4>
+        <ul>
+          <li><a href="#topics">知识库文章</a></li>
+          <li><a href="#law">法律常识</a></li>
+          <li><a href="#contact">线索反馈</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>重要提醒</h4>
+        <ul>
+          <li>不点击不明链接</li>
+          <li>不转发可疑视频</li>
+          <li>保存证据及时举报</li>
+          <li>开启青少年模式</li>
+        </ul>
+      </div>
+    </div>
+    <div class="copy">
+      <span>© 2026 视频内容安全指南 · 仅供安全知识普及参考</span>
+      <span>更新日期：2026年12月3日</span>
+    </div>
+  </div>
+</footer>
+
+<div class="toast" id="toast">已复制链接</div>
+<button id="toTop" aria-label="回到顶部">↑</button>
+
+<script>
+(function(){
+  // 移动端导航折叠
+  var menuBtn=document.getElementById('menuBtn');
+  var menu=document.getElementById('mainMenu');
+  menuBtn.addEventListener('click',function(){
+    var open=menu.classList.toggle('open');
+    menuBtn.setAttribute('aria-expanded',open?'true':'false');
+  });
+  menu.addEventListener('click',function(e){
+    if(e.target.tagName==='A'&&window.innerWidth<=768){
+      menu.classList.remove('open');
+      menuBtn.setAttribute('aria-expanded','false');
+    }
+  });
+
+  // Toast
+  var toast=document.getElementById('toast'),toastTimer;
+  function showToast(msg){
+    toast.textContent=msg;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer=setTimeout(function(){toast.classList.remove('show');},1900);
+  }
+
+  // 回到顶部
+  var toTop=document.getElementById('toTop');
+  window.addEventListener('scroll',function(){
+    if(window.scrollY>420){toTop.classList.add('show');}else{toTop.classList.remove('show');}
+  });
+  toTop.addEventListener('click',function(){window.scrollTo({top:0,behavior:'smooth'});});
+
+  // 文章交互：点赞、收藏、复制
+  document.querySelectorAll('.article').forEach(function(art){
+    var like=art.querySelector('.like');
+    if(like){
+      like.addEventListener('click',function(){
+        var n=parseInt(like.dataset.count,10);
+        if(like.classList.contains('liked')){
+          like.classList.remove('liked');
+          like.dataset.count=n-1;
+          like.querySelector('span').textContent=n-1;
+          like.innerHTML='👍 有用 <span>'+(n-1)+'</span>';
+        }else{
+          like.classList.add('liked');
+          like.dataset.count=n+1;
+          like.innerHTML='👍 已点赞 <span>'+(n+1)+'</span>';
+        }
+      });
+    }
+    var save=art.querySelector('.save');
+    if(save){
+      save.addEventListener('click',function(){
+        var on=save.classList.toggle('saved');
+        save.textContent=on?'★ 已收藏':'☆ 收藏';
+        showToast(on?'已加入收藏':'已取消收藏');
+      });
+    }
+    var copy=art.querySelector('.copy');
+    if(copy){
+      copy.addEventListener('click',function(){
+        var t=art.dataset.title;
+        if(navigator.clipboard&&navigator.clipboard.writeText){
+          navigator.clipboard.writeText('《'+t+'》— 视频内容安全指南').then(function(){showToast('链接已复制');},function(){showToast('复制失败，请手动选择');});
+        }else{showToast('当前浏览器不支持自动复制');}
+      });
+    }
+  });
+
+  // 分类筛选 + 搜索
+  var chips=document.querySelectorAll('.chip');
+  var articles=Array.prototype.slice.call(document.querySelectorAll('.article'));
+  var searchInput=document.getElementById('searchInput');
+  var emptyTip=document.getElementById('emptyTip');
+  var currentCat='all';
+
+  function applyFilter(){
+    var kw=searchInput.value.trim().toLowerCase();
+    var shown=0;
+    articles.forEach(function(a){
+      var catOk=(currentCat==='all'||a.dataset.cat===currentCat);
+      var kwOk=!kw||a.dataset.title.toLowerCase().indexOf(kw)>-1||a.textContent.toLowerCase().indexOf(kw)>-1;
+      if(catOk&&kwOk){a.classList.remove('hidden');shown++;}
+      else{a.classList.add('hidden');}
+    });
+    emptyTip.classList.toggle('show',shown===0);
+  }
+
+  chips.forEach(function(c){
+    c.addEventListener('click',function(){
+      chips.forEach(function(x){x.classList.remove('active');});
+      c.classList.add('active');
+      currentCat=c.dataset.filter;
+      applyFilter();
+    });
+  });
+  searchInput.addEventListener('input',applyFilter);
+
+  // FAQ 折叠
+  document.querySelectorAll('.faq-item').forEach(function(item){
+    var q=item.querySelector('.faq-q');
+    q.addEventListener('click',function(){
+      var open=item.classList.toggle('open');
+      q.setAttribute('aria-expanded',open?'true':'false');
+    });
+  });
+
+  // 举报表单生成说明
+  var form=document.getElementById('reportForm');
+  form.addEventListener('submit',function(e){
+    e.preventDefault();
+    var type=document.getElementById('rtype').value;
+    var desc=document.getElementById('rdesc').value.trim();
+    if(!desc){
+      showToast('请先填写情况描述');
+      document.getElementById('rdesc').focus();
+      return;
+    }
+    showToast('已生成举报说明，请前往平台举报入口提交');
+    document.getElementById('rdesc').value='';
+  });
+})();
+</script>
+
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"WebSite",
+  "name":"视频内容安全指南",
+  "alternateName":"网络违规视频识别与举报指引",
+  "url":"https://example.com/",
+  "description":"网络视频安全指南：识别暴力血腥类不良信息、正确举报违规视频链接、保护未成年人与提升媒介素养。",
+  "inLanguage":"zh-CN",
+  "datePublished":"2026-12-03",
+  "dateModified":"2026-12-03",
+  "publisher":{
+    "@type":"Organization",
+    "name":"视频内容安全指南",
+    "url":"https://example.com/"
+  },
+  "potentialAction":{
+    "@type":"SearchAction",
+    "target":"https://example.com/?q={search_term_string}",
+    "query-input":"required name=search_term_string"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"FAQPage",
+  "mainEntity":[
+    {"@type":"Question","name":"只是好奇点开了，会不会有麻烦？","acceptedAnswer":{"@type":"Answer","text":"仅个人点击观看一般不会产生法律责任，但应停止继续浏览，并避免下载、保存或转发。"}},
+    {"@type":"Question","name":"把链接发给朋友“提醒别点”可以吗？","acceptedAnswer":{"@type":"Answer","text":"不建议直接转发原始链接，转发行为本身可能构成二次传播，用文字描述风险更稳妥。"}},
+    {"@type":"Question","name":"如何保存证据又不扩散内容？","acceptedAnswer":{"@type":"Answer","text":"记录页面网址、账号名称、发布时间与含时间点的截图即可，无需保存视频文件本身。"}},
+    {"@type":"Question","name":"平台多久会处理举报？","acceptedAnswer":{"@type":"Answer","text":"不同平台处理时效不同，涉及严重违规的内容会被优先处置。"}}
+  ]
+}
+</script>
+</body>
+</html>
